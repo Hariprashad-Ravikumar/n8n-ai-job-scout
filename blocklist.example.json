@@ -1,0 +1,13 @@
+{
+  "companies": [
+    "example-staffing-agency-1",
+    "example-staffing-agency-2"
+  ],
+  "keywords": [
+    "\"no experience necessary\"",
+    "unpaid",
+    "commission only",
+    "equity only"
+  ],
+  "reposted_threshold_days": 45
+}

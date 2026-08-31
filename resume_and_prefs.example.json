@@ -1,0 +1,34 @@
+{
+  "roles": [
+    "Research Scientist",
+    "Machine Learning Engineer",
+    "Applied Scientist",
+    "HPC Engineer",
+    "Scientific Computing Engineer",
+    "Software Engineer"
+  ],
+  "keywords": [
+    "Machine Learning",
+    "Deep Learning",
+    "Python",
+    "C++",
+    "HPC",
+    "CUDA",
+    "PyTorch",
+    "TensorFlow"
+  ],
+  "locations": [
+    "San Francisco Bay Area",
+    "Remote",
+    "United States"
+  ],
+  "salary_floor": 100000,
+  "no_list": [
+    "unpaid",
+    "equity only",
+    "contractor",
+    "crypto",
+    "web3"
+  ],
+  "resume_text": "Insert your full resume text here. This is fed to Gemini as-is so it can score job fit against your real background, so the more detail (experience, tech stack, publications, education, location/visa status) the better."
+}

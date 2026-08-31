@@ -1,0 +1,30 @@
+{
+  "name": "n8n-ai-job-scout",
+  "version": "1.0.0",
+  "description": "An n8n workflow that scans company job boards, filters ghost/irrelevant postings, scores fit against a resume via Gemini, and tracks results in Markdown.",
+  "main": "build_workflow.py",
+  "scripts": {
+    "build": "python3 build_workflow.py",
+    "import": "npx n8n import:workflow --input=workflow.json",
+    "render": "python3 render_tracker.py",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "n8n",
+    "automation",
+    "gemini",
+    "job-search",
+    "workflow",
+    "ai"
+  ],
+  "author": "Hariprashad Ravikumar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Hariprashad-Ravikumar/n8n-ai-job-scout.git"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "n8n": "^2.36.9"
+  }
+}

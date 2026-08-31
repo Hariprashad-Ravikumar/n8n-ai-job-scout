@@ -1,0 +1,333 @@
+{
+  "id": "qok4dBJhpXLZIxKz",
+  "name": "Job Search Pipeline",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 12
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "const companies = [\n  {\n    \"token\": \"anthropic\",\n    \"ats\": \"greenhouse\",\n    \"company\": \"Anthropic\"\n  },\n  {\n    \"token\": \"stripe\",\n    \"ats\": \"greenhouse\",\n    \"company\": \"Stripe\"\n  },\n  {\n    \"token\": \"databricks\",\n    \"ats\": \"greenhouse\",\n    \"company\": \"Databricks\"\n  },\n  {\n    \"token\": \"scaleai\",\n    \"ats\": \"greenhouse\",\n    \"company\": \"Scale AI\"\n  },\n  {\n    \"token\": \"figma\",\n    \"ats\": \"greenhouse\",\n    \"company\": \"Figma\"\n  },\n  {\n    \"token\": \"airbnb\",\n    \"ats\": \"greenhouse\",\n    \"company\": \"Airbnb\"\n  },\n  {\n    \"token\": \"coinbase\",\n    \"ats\": \"greenhouse\",\n    \"company\": \"Coinbase\"\n  },\n  {\n    \"token\": \"robinhood\",\n    \"ats\": \"greenhouse\",\n    \"company\": \"Robinhood\"\n  },\n  {\n    \"token\": \"affirm\",\n    \"ats\": \"greenhouse\",\n    \"company\": \"Affirm\"\n  },\n  {\n    \"token\": \"brex\",\n    \"ats\": \"greenhouse\",\n    \"company\": \"Brex\"\n  },\n  {\n    \"token\": \"pinterest\",\n    \"ats\": \"greenhouse\",\n    \"company\": \"Pinterest\"\n  },\n  {\n    \"token\": \"lyft\",\n    \"ats\": \"greenhouse\",\n    \"company\": \"Lyft\"\n  },\n  {\n    \"token\": \"cloudflare\",\n    \"ats\": \"greenhouse\",\n    \"company\": \"Cloudflare\"\n  },\n  {\n    \"token\": \"xai\",\n    \"ats\": \"greenhouse\",\n    \"company\": \"xAI\"\n  },\n  {\n    \"token\": \"samsara\",\n    \"ats\": \"greenhouse\",\n    \"company\": \"Samsara\"\n  },\n  {\n    \"token\": \"instacart\",\n    \"ats\": \"greenhouse\",\n    \"company\": \"Instacart\"\n  },\n  {\n    \"token\": \"discord\",\n    \"ats\": \"greenhouse\",\n    \"company\": \"Discord\"\n  },\n  {\n    \"token\": \"asana\",\n    \"ats\": \"greenhouse\",\n    \"company\": \"Asana\"\n  },\n  {\n    \"token\": \"dropbox\",\n    \"ats\": \"greenhouse\",\n    \"company\": \"Dropbox\"\n  },\n  {\n    \"token\": \"gitlab\",\n    \"ats\": \"greenhouse\",\n    \"company\": \"GitLab\"\n  },\n  {\n    \"token\": \"elastic\",\n    \"ats\": \"greenhouse\",\n    \"company\": \"Elastic\"\n  },\n  {\n    \"token\": \"mongodb\",\n    \"ats\": \"greenhouse\",\n    \"company\": \"MongoDB\"\n  },\n  {\n    \"token\": \"toast\",\n    \"ats\": \"greenhouse\",\n    \"company\": \"Toast\"\n  },\n  {\n    \"token\": \"squarespace\",\n    \"ats\": \"greenhouse\",\n    \"company\": \"Squarespace\"\n  },\n  {\n    \"token\": \"wayve\",\n    \"ats\": \"greenhouse\",\n    \"company\": \"Wayve\"\n  },\n  {\n    \"token\": \"tenstorrent\",\n    \"ats\": \"greenhouse\",\n    \"company\": \"Tenstorrent\"\n  },\n  {\n    \"token\": \"mistral\",\n    \"ats\": \"lever\",\n    \"company\": \"Mistral AI\"\n  },\n  {\n    \"token\": \"palantir\",\n    \"ats\": \"lever\",\n    \"company\": \"Palantir\"\n  },\n  {\n    \"token\": \"zoox\",\n    \"ats\": \"lever\",\n    \"company\": \"Zoox\"\n  },\n  {\n    \"token\": \"cerebras\",\n    \"ats\": \"ashby\",\n    \"company\": \"Cerebras\"\n  },\n  {\n    \"token\": \"cohere\",\n    \"ats\": \"ashby\",\n    \"company\": \"Cohere\"\n  },\n  {\n    \"token\": \"character\",\n    \"ats\": \"ashby\",\n    \"company\": \"Character.AI\"\n  },\n  {\n    \"token\": \"lumaai\",\n    \"ats\": \"ashby\",\n    \"company\": \"Luma AI\"\n  },\n  {\n    \"token\": \"elevenlabs\",\n    \"ats\": \"ashby\",\n    \"company\": \"ElevenLabs\"\n  },\n  {\n    \"token\": \"suno\",\n    \"ats\": \"ashby\",\n    \"company\": \"Suno\"\n  }\n];\n\nreturn companies.map(c => ({ json: c }));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "name": "Company List"
+    },
+    {
+      "parameters": {
+        "url": "={{ ({greenhouse: `https://api.greenhouse.io/v1/boards/${$json.token}/jobs?content=true`, lever: `https://api.lever.co/v0/postings/${$json.token}?mode=json`, ashby: `https://api.ashbyhq.com/posting-api/job-board/${$json.token}`})[$json.ats] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        440,
+        0
+      ],
+      "name": "Fetch Jobs",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const companyItems = $('Company List').all();\nconst inputItems = $input.all();\nconst output = [];\n\nfor (let i = 0; i < inputItems.length; i++) {\n  const respItem = inputItems[i];\n  const idx = (respItem.pairedItem && typeof respItem.pairedItem.item === 'number') ? respItem.pairedItem.item : i;\n  const meta = companyItems[idx] ? companyItems[idx].json : {};\n  const ats = meta.ats;\n  const companyName = meta.company || meta.token || 'Unknown';\n  const body = respItem.json;\n\n  if (!body || body.error) continue;\n\n  let jobs = [];\n\n  if (ats === 'greenhouse') {\n    jobs = (body.jobs || []).map(j => ({\n      url: j.absolute_url,\n      title: j.title,\n      snippet: (j.content || '').replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, 600)\n    }));\n  } else if (ats === 'lever') {\n    const list = Array.isArray(body) ? body : [];\n    jobs = list.map(j => ({\n      url: j.hostedUrl,\n      title: j.text,\n      snippet: (j.descriptionPlain || j.description || '').replace(/\\s+/g, ' ').trim().slice(0, 600)\n    }));\n  } else if (ats === 'ashby') {\n    jobs = (body.jobs || []).map(j => ({\n      url: j.jobUrl || j.applyUrl,\n      title: j.title,\n      snippet: (j.descriptionPlain || '').replace(/\\s+/g, ' ').trim().slice(0, 600)\n    }));\n  }\n\n  for (const j of jobs) {\n    if (j.url && j.title) {\n      output.push({ json: { url: j.url, title: j.title, company: companyName, snippet: j.snippet || '' } });\n    }\n  }\n}\n\nreturn output;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "name": "Normalize"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\nconst prefs = JSON.parse(fs.readFileSync('/Users/hariprashadravikumar/Antigravity-Projects/n8n-job-pipeline/resume_and_prefs.json', 'utf8'));\n\nconst terms = [...prefs.roles, ...prefs.keywords].map(t => t.toLowerCase());\n\nconst items = $input.all();\nconst relevant = [];\n\nfor (const item of items) {\n  const title = (item.json.title || '').toLowerCase();\n  const snippet = (item.json.snippet || '').toLowerCase();\n  const isRelevant = terms.some(t => title.includes(t) || snippet.includes(t));\n  if (isRelevant) {\n    relevant.push(item);\n  }\n}\n\nreturn relevant;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        0
+      ],
+      "name": "Relevance Filter"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\n\n// Read blocklist\nconst blocklistPath = '/Users/hariprashadravikumar/Antigravity-Projects/n8n-job-pipeline/blocklist.json';\nconst blocklist = JSON.parse(fs.readFileSync(blocklistPath, 'utf8'));\n\n// n8n returns an array of items\nconst items = $input.all();\nconst validJobs = [];\n\nfor (const item of items) {\n  const job = item.json;\n  const title = (job.title || '').toLowerCase();\n  const company = (job.company || '').toLowerCase();\n  const description = (job.snippet || job.description || '').toLowerCase();\n  const url = job.url || '';\n\n  let isGhost = false;\n\n  // 1. Check Company Blocklist\n  if (blocklist.companies.some(c => company.includes(c.toLowerCase()) || title.includes(c.toLowerCase()))) {\n    isGhost = true;\n  }\n\n  // 2. Check Keywords\n  if (!isGhost && blocklist.keywords.some(k => title.includes(k.toLowerCase()) || description.includes(k.toLowerCase()))) {\n    isGhost = true;\n  }\n\n  // 3. (Optional) Check reposted threshold - would require querying SQLite for date_added of similar titles, \n  // but for now we skip this item if it failed 1 and 2.\n\n  if (!isGhost) {\n    validJobs.push({ json: job });\n  }\n}\n\nreturn validJobs;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        0
+      ],
+      "name": "Ghost Filter"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\nconst seenPath = '/Users/hariprashadravikumar/Antigravity-Projects/n8n-job-pipeline/seen_urls.json';\n\nlet seen = [];\ntry {\n  seen = JSON.parse(fs.readFileSync(seenPath, 'utf8'));\n} catch (e) {\n  seen = [];\n}\nconst seenSet = new Set(seen);\n\nconst items = $input.all();\nreturn items.filter(item => item.json.url && !seenSet.has(item.json.url));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        0
+      ],
+      "name": "Filter Unseen"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\nconst seenPath = '/Users/hariprashadravikumar/Antigravity-Projects/n8n-job-pipeline/seen_urls.json';\nconst MAX_PER_RUN = 15;\n\nconst items = $input.all();\nconst batch = items.slice(0, MAX_PER_RUN);\n\nlet seen = [];\ntry {\n  seen = JSON.parse(fs.readFileSync(seenPath, 'utf8'));\n} catch (e) {\n  seen = [];\n}\nconst seenSet = new Set(seen);\nfor (const item of batch) {\n  if (item.json.url) seenSet.add(item.json.url);\n}\nfs.writeFileSync(seenPath, JSON.stringify(Array.from(seenSet), null, 2));\n\nreturn batch;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        0
+      ],
+      "name": "Cap Batch"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\n\nconst prefs = JSON.parse(fs.readFileSync('/Users/hariprashadravikumar/Antigravity-Projects/n8n-job-pipeline/resume_and_prefs.json', 'utf8'));\nconst template = fs.readFileSync('/Users/hariprashadravikumar/Antigravity-Projects/n8n-job-pipeline/gemini_prompt.txt', 'utf8');\n\nfunction replaceAll(str, search, repl) {\n  return str.split(search).join(repl);\n}\n\nfunction renderPrompt(tpl, prefs, job) {\n  let rendered = tpl;\n  rendered = replaceAll(rendered, \"{{ $json.prefs.roles.join(', ') }}\", prefs.roles.join(', '));\n  rendered = replaceAll(rendered, \"{{ $json.prefs.keywords.join(', ') }}\", prefs.keywords.join(', '));\n  rendered = replaceAll(rendered, \"{{ $json.prefs.locations.join(', ') }}\", prefs.locations.join(', '));\n  rendered = replaceAll(rendered, \"{{ $json.prefs.salary_floor }}\", String(prefs.salary_floor));\n  rendered = replaceAll(rendered, \"{{ $json.prefs.no_list.join(', ') }}\", prefs.no_list.join(', '));\n  rendered = replaceAll(rendered, \"{{ $json.prefs.resume_text }}\", prefs.resume_text);\n  rendered = replaceAll(rendered, \"{{ $json.job.title }}\", job.title || '');\n  rendered = replaceAll(rendered, \"{{ $json.job.company }}\", job.company || '');\n  rendered = replaceAll(rendered, \"{{ $json.job.description || $json.job.snippet }}\", job.description || job.snippet || '');\n  return rendered;\n}\n\nconst items = $input.all();\nconst output = [];\n\nfor (const item of items) {\n  const job = item.json;\n  const promptText = renderPrompt(template, prefs, job);\n  output.push({ json: { prefs, job, promptText } });\n}\n\nreturn output;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        0
+      ],
+      "name": "Build Gemini Prompt"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-goog-api-key",
+              "value": "={{$env.GEMINI_API_KEY}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"contents\": [ { \"parts\": [ { \"text\": $json.promptText } ] } ] } }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 4000
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1980,
+        0
+      ],
+      "name": "Call Gemini",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const promptItems = $('Build Gemini Prompt').all();\nconst items = $input.all();\nconst output = [];\n\nfor (let i = 0; i < items.length; i++) {\n  const respItem = items[i];\n  const idx = (respItem.pairedItem && typeof respItem.pairedItem.item === 'number') ? respItem.pairedItem.item : i;\n  const orig = promptItems[idx] ? promptItems[idx].json : {};\n  const job = orig.job || {};\n\n  let geminiResult = null;\n  let errorText = null;\n\n  try {\n    const resp = respItem.json;\n    if (resp.error) {\n      const msg = typeof resp.error === 'string' ? resp.error\n        : (resp.error.message || JSON.stringify(resp.error));\n      throw new Error(String(msg).slice(0, 300));\n    }\n    let text = resp.candidates[0].content.parts[0].text;\n    text = text.trim();\n    text = text.replace(/^```json\\s*/i, '').replace(/^```\\s*/, '').replace(/```\\s*$/, '');\n    geminiResult = JSON.parse(text);\n  } catch (e) {\n    errorText = e.message || String(e);\n  }\n\n  output.push({ json: { job, gemini_result: geminiResult, gemini_error: errorText } });\n}\n\nreturn output;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2200,
+        0
+      ],
+      "name": "Parse Gemini Response"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\n\nconst trackerPath = '/Users/hariprashadravikumar/Antigravity-Projects/n8n-job-pipeline/tracker.md';\nconst items = $input.all();\n\nfor (const item of items) {\n  const job = item.json.job;\n  const geminiResult = item.json.gemini_result;\n  const geminiError = item.json.gemini_error;\n\n  const title = job.title || \"Unknown Title\";\n  const company = job.company || \"Unknown Company\";\n  const url = job.url || \"\";\n\n  let status, score, salary, location, notes;\n\n  if (geminiError || !geminiResult) {\n    status = \"Error - Review\";\n    score = \"N/A\";\n    salary = \"Unknown\";\n    location = \"Unknown\";\n    notes = geminiError || \"Gemini response missing/unparsable\";\n  } else {\n    status = \"New\";\n    score = geminiResult.fit_score || \"N/A\";\n    salary = geminiResult.extracted_salary || \"Unknown\";\n    location = geminiResult.remote_status || \"Unknown\";\n    notes = geminiResult.notes || \"\";\n  }\n\n  const row = `| ${status} | ${title} | ${company} | ${score} | ${salary} | ${location} | [Link](${url}) | ${notes} |\\n`;\n\n  fs.appendFileSync(trackerPath, row);\n}\n\nreturn items;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2420,
+        0
+      ],
+      "name": "Append to Tracker"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        160
+      ],
+      "name": "Manual Trigger"
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Company List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Company List": {
+      "main": [
+        [
+          {
+            "node": "Fetch Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Jobs": {
+      "main": [
+        [
+          {
+            "node": "Normalize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize": {
+      "main": [
+        [
+          {
+            "node": "Relevance Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Relevance Filter": {
+      "main": [
+        [
+          {
+            "node": "Ghost Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ghost Filter": {
+      "main": [
+        [
+          {
+            "node": "Filter Unseen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Unseen": {
+      "main": [
+        [
+          {
+            "node": "Cap Batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cap Batch": {
+      "main": [
+        [
+          {
+            "node": "Build Gemini Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Gemini Prompt": {
+      "main": [
+        [
+          {
+            "node": "Call Gemini",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Gemini": {
+      "main": [
+        [
+          {
+            "node": "Parse Gemini Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Gemini Response": {
+      "main": [
+        [
+          {
+            "node": "Append to Tracker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Company List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
